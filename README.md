@@ -1,9 +1,10 @@
 # Pokémon Scraper API
 
-A comprehensive web scraping API for collecting detailed Pokémon data from [Serebii.net](https://www.serebii.net/pokemon). Built with FastAPI, SQLAlchemy, and PostgreSQL.
+A comprehensive web scraping API for collecting detailed Pokémon data from [Serebii.net](https://www.serebii.net/pokemon). Built with FastAPI, SQLAlchemy, PostgreSQL, and a modern React frontend.
 
 ## 🚀 Features
 
+### Backend (FastAPI)
 - **Web Scraping**: Automatically scrapes Pokémon data from Serebii.net
 - **RESTful API**: Complete CRUD operations for Pokémon data
 - **Background Tasks**: Asynchronous scraping with task tracking
@@ -12,6 +13,14 @@ A comprehensive web scraping API for collecting detailed Pokémon data from [Ser
 - **API Documentation**: Auto-generated Swagger UI and ReDoc
 - **Testing**: Comprehensive unit tests
 - **Logging**: Structured logging with loguru
+
+### Frontend (React)
+- **Modern UI**: Beautiful, responsive interface built with React and Tailwind CSS
+- **Real-time Updates**: Live scraping task monitoring with React Query
+- **Pokemon Browser**: Comprehensive Pokemon database with search and filtering
+- **Detailed Views**: In-depth Pokemon information with stats, evolution, and moves
+- **Scraping Management**: Easy-to-use interface for managing scraping tasks
+- **Type System**: Full TypeScript support for better development experience
 
 ## 📊 Data Collected
 
@@ -28,6 +37,7 @@ For each Pokémon, the API collects:
 
 ## 🛠️ Tech Stack
 
+### Backend
 - **FastAPI**: Modern, fast web framework
 - **SQLAlchemy**: Database ORM
 - **PostgreSQL**: Primary database
@@ -38,31 +48,43 @@ For each Pokémon, the API collects:
 - **Alembic**: Database migrations
 - **Pytest**: Testing framework
 
+### Frontend
+- **React 18**: Modern React with hooks and functional components
+- **TypeScript**: Type-safe development
+- **Tailwind CSS**: Utility-first CSS framework
+- **React Query**: Data fetching and caching
+- **React Router**: Client-side routing
+- **Axios**: HTTP client
+- **Heroicons**: Beautiful SVG icons
+
 ## 🚀 Quick Start
 
-### Using Docker (Recommended)
+### Using Docker Compose (Recommended)
 
 1. **Clone the repository**:
    ```bash
    git clone <repository-url>
-   cd cerebi-scrapper
+   cd pokemon-scraper
    ```
 
-2. **Start the application**:
+2. **Start the complete application**:
    ```bash
-   # Start basic services (API + Database + Redis)
+   # Start all services (Backend + Frontend + Database + Redis)
    docker-compose up --build
    
    # Start with Celery workers (optional)
    docker-compose --profile celery up --build
    ```
 
-3. **Access the API**:
-   - API: http://localhost:8000
-   - Swagger UI: http://localhost:8000/docs
-   - ReDoc: http://localhost:8000/redoc
+3. **Access the application**:
+   - **Frontend (React App)**: http://localhost:3000
+   - **Backend API**: http://localhost:8000
+   - **API Documentation**: http://localhost:8000/docs
+   - **ReDoc**: http://localhost:8000/redoc
 
 ### Manual Setup
+
+#### Backend Setup
 
 1. **Install dependencies**:
    ```bash
@@ -83,9 +105,32 @@ For each Pokémon, the API collects:
    alembic upgrade head
    ```
 
-4. **Start the application**:
+4. **Start the backend**:
    ```bash
    uvicorn app.main:app --reload
+   ```
+
+#### Frontend Setup
+
+1. **Navigate to frontend directory**:
+   ```bash
+   cd frontend
+   ```
+
+2. **Install dependencies**:
+   ```bash
+   npm install
+   ```
+
+3. **Set up environment variables**:
+   ```bash
+   cp .env.example .env
+   # Edit .env file with your API URL
+   ```
+
+4. **Start the development server**:
+   ```bash
+   npm start
    ```
 
 ### Development Script
@@ -120,31 +165,41 @@ Use the provided development script for easy local setup:
 
 ## 🔧 Usage Examples
 
-### Start Scraping All Pokémon
+### Frontend Usage
+
+1. **Browse Pokémon**: Visit http://localhost:3000 to browse the Pokémon database
+2. **Search**: Use the search bar to find specific Pokémon by name or number
+3. **Filter by Type**: Use type filters to narrow down results
+4. **View Details**: Click on any Pokémon card to see detailed information
+5. **Manage Scraping**: Go to the Scraping tab to start new scraping tasks
+
+### API Usage
+
+#### Start Scraping All Pokémon
 
 ```bash
 curl -X POST "http://localhost:8000/api/v1/pokemon/scrape"
 ```
 
-### Start Scraping Specific Pokémon
+#### Start Scraping Specific Pokémon
 
 ```bash
 curl -X POST "http://localhost:8000/api/v1/pokemon/scrape?pokemon_name=Bulbasaur"
 ```
 
-### Get Pokémon by Name
+#### Get Pokémon by Name
 
 ```bash
 curl "http://localhost:8000/api/v1/pokemon/name/Bulbasaur"
 ```
 
-### Get Pokémon with Pagination
+#### Get Pokémon with Pagination
 
 ```bash
 curl "http://localhost:8000/api/v1/pokemon/?skip=0&limit=10&search=Char&type_filter=Fire"
 ```
 
-### Check Scraping Task Status
+#### Check Scraping Task Status
 
 ```bash
 curl "http://localhost:8000/api/v1/pokemon/scrape/tasks/1"
@@ -171,8 +226,8 @@ python scripts/test_scraper.py
 ## 📁 Project Structure
 
 ```
-cerebi-scrapper/
-├── app/
+pokemon-scraper/
+├── app/                      # Backend (FastAPI)
 │   ├── __init__.py
 │   ├── main.py              # FastAPI application
 │   ├── database.py          # Database configuration
@@ -184,6 +239,24 @@ cerebi-scrapper/
 │   └── routers/
 │       ├── __init__.py
 │       └── pokemon.py       # API routes
+├── frontend/                 # Frontend (React)
+│   ├── public/
+│   ├── src/
+│   │   ├── components/      # React components
+│   │   │   ├── common/      # Reusable components
+│   │   │   ├── layout/      # Layout components
+│   │   │   ├── pokemon/     # Pokemon-specific components
+│   │   │   └── scraping/    # Scraping interface
+│   │   ├── hooks/           # Custom React hooks
+│   │   ├── services/        # API services
+│   │   ├── types/           # TypeScript types
+│   │   ├── utils/           # Utility functions
+│   │   ├── App.tsx          # Main app component
+│   │   └── index.tsx        # Entry point
+│   ├── Dockerfile           # Frontend Docker configuration
+│   ├── nginx.conf           # Nginx configuration
+│   ├── package.json         # Frontend dependencies
+│   └── tailwind.config.js   # Tailwind CSS configuration
 ├── tests/
 │   ├── __init__.py
 │   ├── test_api.py          # API tests
@@ -194,8 +267,8 @@ cerebi-scrapper/
 │   └── test_scraper.py      # Manual scraper testing
 ├── alembic/                 # Database migrations
 ├── logs/                    # Application logs
-├── requirements.txt          # Python dependencies
-├── Dockerfile               # Docker configuration
+├── requirements.txt         # Python dependencies
+├── Dockerfile               # Backend Docker configuration
 ├── docker-compose.yml       # Docker services
 ├── alembic.ini             # Alembic configuration
 ├── pytest.ini              # Test configuration
@@ -206,15 +279,20 @@ cerebi-scrapper/
 
 ### Environment Variables
 
+#### Backend
 - `DATABASE_URL`: PostgreSQL connection string
 - `REDIS_URL`: Redis connection string (optional)
 - `LOG_LEVEL`: Logging level (default: INFO)
 
+#### Frontend
+- `REACT_APP_API_URL`: Backend API URL (default: http://localhost:8000)
+
 ### Docker Services
 
-- **app**: FastAPI application
-- **postgres**: PostgreSQL database
-- **redis**: Redis cache (optional)
+- **frontend**: React application (port 3000)
+- **app**: FastAPI application (port 8000)
+- **postgres**: PostgreSQL database (port 5432)
+- **redis**: Redis cache (port 6379, optional)
 - **celery_worker**: Background task worker (optional, use `--profile celery`)
 - **celery_beat**: Scheduled task scheduler (optional, use `--profile celery`)
 
@@ -247,47 +325,48 @@ cerebi-scrapper/
 
 ### Production Considerations
 
-1. **Environment Variables**: Set proper database credentials
-2. **CORS**: Configure allowed origins
+1. **Environment Variables**: Set proper database credentials and API URLs
+2. **CORS**: Configure allowed origins for production
 3. **Rate Limiting**: Implement API rate limiting
 4. **Monitoring**: Add application monitoring
 5. **Backup**: Set up database backups
 6. **SSL**: Use HTTPS in production
+7. **CDN**: Consider using a CDN for static assets
 
 ### Docker Production
 
 ```bash
-# Build production image
-docker build -t pokemon-scraper-api .
-
-# Run with production settings
-docker run -d \
-  -p 8000:8000 \
-  -e DATABASE_URL="postgresql://user:pass@host:5432/db" \
-  pokemon-scraper-api
+# Build and run with production settings
+docker-compose -f docker-compose.yml -f docker-compose.prod.yml up --build
 ```
 
 ## 🔧 Troubleshooting
 
 ### Common Issues
 
-1. **Celery Workers Not Starting**: 
+1. **Frontend not connecting to API**:
+   - Check `REACT_APP_API_URL` environment variable
+   - Ensure backend is running on the correct port
+   - Verify CORS settings in the backend
+
+2. **Celery Workers Not Starting**: 
    - Make sure Redis is running
    - Use `--profile celery` when starting with docker-compose
 
-2. **No Pokémon Found**:
+3. **No Pokémon Found**:
    - The scraper includes fallback parsing methods
    - Check the logs for detailed error messages
    - Run `python scripts/test_scraper.py` to debug
 
-3. **Database Connection Issues**:
+4. **Database Connection Issues**:
    - Ensure PostgreSQL is running and accessible
    - Check the `DATABASE_URL` environment variable
    - Run `alembic upgrade head` to apply migrations
 
-4. **Health Check Failing**:
-   - The health check now uses proper SQLAlchemy text() function
-   - Check database connectivity and credentials
+5. **Frontend Build Issues**:
+   - Ensure all dependencies are installed (`npm install`)
+   - Check for TypeScript errors
+   - Verify Tailwind CSS configuration
 
 ## 🤝 Contributing
 
@@ -308,6 +387,8 @@ This project is licensed under the MIT License - see the LICENSE file for detail
 - [FastAPI](https://fastapi.tiangolo.com/) for the excellent web framework
 - [SQLAlchemy](https://www.sqlalchemy.org/) for database ORM
 - [BeautifulSoup](https://www.crummy.com/software/BeautifulSoup/) for HTML parsing
+- [React](https://reactjs.org/) for the frontend framework
+- [Tailwind CSS](https://tailwindcss.com/) for the styling framework
 
 ## 📞 Support
 
